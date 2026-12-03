@@ -187,7 +187,7 @@ const FooterComponent = () => {
       <Divider />
       <div
         className={
-          "flex w-full justify-center px-20 py-2 font-mono text-sm font-extralight text-muted-foreground"
+          "flex w-full justify-center px-4 py-3 font-mono text-xs font-extralight text-muted-foreground md:px-20 md:text-sm"
         }
       >
         {"Daniel Febrian • Last Update on 2 Dec 2026"}

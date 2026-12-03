@@ -126,8 +126,10 @@
   body {
     @apply bg-background text-foreground;
     @apply mt-18;
+    overflow-x: clip;
     }
   html {
     @apply font-inter;
+    overflow-x: clip;
     }
 }

@@ -42,8 +42,12 @@ const ProjectCard: FC<{
   return (
     <motion.div
       className={`flex flex-col gap-6 bg-card p-4 lg:flex-row ${(index + 1) % 2 === 0 ? "lg:flex-row-reverse" : ""}`}
-      initial={{ opacity: 0, x: (index + 1) % 2 === 0 ? -80 : 80 }}
-      whileInView={{ opacity: 1, x: 0 }}
+      initial={{
+        opacity: 0,
+        x: isTouch ? 0 : (index + 1) % 2 === 0 ? -80 : 80,
+        y: isTouch ? 40 : 0,
+      }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 1, ease: "easeOut" }}
     >

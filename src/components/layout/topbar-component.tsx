@@ -1,7 +1,12 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { motion, type Variants } from "motion/react"
+import { useLenis } from "lenis/react"
 import GhostButton from "../default/button/ghost-button"
 import { Menu, X } from "lucide-react"
+import {
+  ScrollProgress,
+  ScrollProgressProvider,
+} from "@animate-ui/react/primitives/scroll-progress"
 import {
   Dialog,
   DialogClose,
@@ -11,6 +16,13 @@ import {
 
 const TopbarComponent = () => {
   const [open, setOpen] = useState(false)
+  const lenis = useLenis()
+
+  useEffect(() => {
+    if (!lenis) return
+    if (open) lenis.stop()
+    else lenis.start()
+  }, [lenis, open])
 
   const menuListVariants: Variants = {
     closed: {},
@@ -41,13 +53,16 @@ const TopbarComponent = () => {
 
   const scrollToSection = (id: string) => {
     if (id === "hero") {
-      window.scrollTo({ top: 0, behavior: "smooth" })
+      if (lenis) lenis.scrollTo(0, { force: true })
+      else window.scrollTo({ top: 0, behavior: "smooth" })
       return
     }
 
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" })
+    const target = document.getElementById(id)
+    if (!target) return
+
+    if (lenis) lenis.scrollTo(target, { offset: -80, force: true })
+    else target.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
   return (
@@ -112,6 +127,14 @@ const TopbarComponent = () => {
             />
           </div>
         </div>
+        <ScrollProgressProvider global>
+          <ScrollProgress
+            mode="scaleX"
+            className={
+              "absolute bottom-0 left-0 h-0.5 w-full origin-left bg-foreground"
+            }
+          />
+        </ScrollProgressProvider>
       </nav>
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -139,8 +162,9 @@ const TopbarComponent = () => {
                   href={`#${item.target}`}
                   onClick={(event) => {
                     event.preventDefault()
-                    scrollToSection(item.target)
                     setOpen(false)
+                    lenis?.start()
+                    scrollToSection(item.target)
                   }}
                   className={"flex gap-1"}
                 >

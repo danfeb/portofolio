@@ -11,6 +11,18 @@ export interface DividerProps {
   className?: string
 }
 
+export interface SpotlightConfig {
+  radius?: number
+  brightness?: number
+  color?: string
+  smoothing?: number
+}
+
+export interface SpotlightCursorProps {
+  config?: SpotlightConfig
+  className?: string
+}
+
 export interface SectionTitleProps {
   title: string
   className?: string

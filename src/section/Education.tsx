@@ -124,7 +124,11 @@ const Education = () => {
           }
         />
         <PreviewLinkCardPortal>
-          <PreviewLinkCardPositioner side={"top"} sideOffset={12}>
+          <PreviewLinkCardPositioner
+            side={"top"}
+            sideOffset={12}
+            className="z-999"
+          >
             <PreviewLinkCardPopup
               target={"_blank"}
               rel={"noreferrer"}

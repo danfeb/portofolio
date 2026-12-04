@@ -9,6 +9,7 @@ import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import TopbarComponent from "@/components/layout/topbar-component.tsx"
 import FooterComponent from "./components/layout/footer-component.tsx"
+import SpotlightCursor from "@/components/default/cursor/spotlight-cursor.tsx"
 
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
@@ -25,10 +26,13 @@ createRoot(document.getElementById("root")!).render(
       }}
     >
       <ThemeProvider>
+        <SpotlightCursor />
         <TooltipProvider>
-          <TopbarComponent />
-          <App />
-          <FooterComponent />
+          <div className="relative z-10">
+            <TopbarComponent />
+            <App />
+            <FooterComponent />
+          </div>
         </TooltipProvider>
       </ThemeProvider>
     </ReactLenis>

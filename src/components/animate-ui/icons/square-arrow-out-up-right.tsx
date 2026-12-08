@@ -1,15 +1,15 @@
-'use client';
+"use client"
 
-import { motion, type Variants } from 'motion/react';
+import { motion, type Variants } from "motion/react"
 
 import {
   getVariants,
   useAnimateIconContext,
   IconWrapper,
   type IconProps,
-} from '@animate-ui/react/icons';
+} from "@animate-ui/react/icons"
 
-type SquareArrowOutUpRightProps = IconProps<keyof typeof animations>;
+type SquareArrowOutUpRightProps = IconProps<keyof typeof animations>
 
 const animations = {
   default: {
@@ -17,19 +17,19 @@ const animations = {
       initial: {
         x: 0,
         y: 0,
-        transition: { duration: 0.4, ease: 'easeInOut' },
+        transition: { duration: 0.4, ease: "easeInOut" },
       },
       animate: {
         x: 2,
         y: -2,
-        transition: { duration: 0.4, ease: 'easeInOut' },
+        transition: { duration: 0.4, ease: "easeInOut" },
       },
     },
     path1: {},
     path2: {},
     path3: {},
   } satisfies Record<string, Variants>,
-  'default-loop': {
+  "default-loop": {
     group: {
       initial: {
         x: 0,
@@ -38,18 +38,18 @@ const animations = {
       animate: {
         x: [0, 2, 0],
         y: [0, -2, 0],
-        transition: { duration: 0.8, ease: 'easeInOut' },
+        transition: { duration: 0.8, ease: "easeInOut" },
       },
     },
     path1: {},
     path2: {},
     path3: {},
   } satisfies Record<string, Variants>,
-} as const;
+} as const
 
 function IconComponent({ size, ...props }: SquareArrowOutUpRightProps) {
-  const { controls } = useAnimateIconContext();
-  const variants = getVariants(animations);
+  const { controls } = useAnimateIconContext()
+  const variants = getVariants(animations)
 
   return (
     <motion.svg
@@ -85,11 +85,11 @@ function IconComponent({ size, ...props }: SquareArrowOutUpRightProps) {
         animate={controls}
       />
     </motion.svg>
-  );
+  )
 }
 
 function SquareArrowOutUpRight(props: SquareArrowOutUpRightProps) {
-  return <IconWrapper icon={IconComponent} {...props} />;
+  return <IconWrapper icon={IconComponent} {...props} />
 }
 
 export {
@@ -98,4 +98,4 @@ export {
   SquareArrowOutUpRight as SquareArrowOutUpRightIcon,
   type SquareArrowOutUpRightProps,
   type SquareArrowOutUpRightProps as SquareArrowOutUpRightIconProps,
-};
+}

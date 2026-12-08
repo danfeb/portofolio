@@ -4,6 +4,27 @@ import type { listProject } from "@/types/ComponentTypes"
 export const listProjects: listProject[] = [
   {
     imageUrl:
+      "https://ucarecdn.com/5133a09f-c7c2-4a48-b030-21a00f81c013/image.png",
+    title: "PDAM Accounting & Inventory Management System",
+    period: "2026 - Current",
+    description:
+      "Built an Accounting & Inventory Management System (Mini ERP) for PDAM accross Indonesia using NEXT.JS as a techstack. Also integrating with Core Billing Systems to automate financial workflows and accelerate reporting.",
+    type: "Associated With",
+    typeComponent: (
+      <div className={"flex items-center gap-2"}>
+        <img
+          src={`https://media.licdn.com/dms/image/v2/D560BAQEBhQQgYjU8Ig/company-logo_100_100/B56Z3N_Xz0KgAI-/0/1777277435372/pt_mitra_kasih_perkasa_mkp_logo?e=1797465600&v=beta&t=wPdPUwGyCmXTvYpumOG6ki6Hn8h7a6oSmLA9enYCNuQ`}
+          alt=""
+          className={"size-7 rounded-full"}
+        />
+        <span className={"font-mono text-sm font-extralight text-white/80"}>
+          PT Mitra Kasih Perkasa
+        </span>
+      </div>
+    ),
+  },
+  {
+    imageUrl:
       "https://ucarecdn.com/8545df8f-1b18-4a82-8e82-be4b773f14f4/image.png",
     title: "Enterprise Resource Planning (ERP)",
     period: "2024 - Current",

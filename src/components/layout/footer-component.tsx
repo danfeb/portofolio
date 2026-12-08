@@ -190,7 +190,7 @@ const FooterComponent = () => {
           "flex w-full justify-center px-4 py-3 font-mono text-xs font-extralight text-muted-foreground md:px-20 md:text-sm"
         }
       >
-        {"Daniel Febrian • Last Update on 2 Dec 2026"}
+        {"Daniel Febrian • Last Update on 8 Dec 2026"}
       </div>
     </>
   )

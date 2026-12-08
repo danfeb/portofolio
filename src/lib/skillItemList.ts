@@ -1,4 +1,4 @@
-import type { skillItem } from "@/types/ComponentTypes"
+import type { listLearningSkills, skillItem } from "@/types/ComponentTypes"
 
 export const techStack: skillItem[] = [
   {
@@ -154,5 +154,23 @@ export const methodAndOthers: skillItem[] = [
   {
     title: "ERP",
     svgUrl: "https://ucarecdn.com/81be64fc-2ba7-4548-b462-dc0fd71b7d24/erp.svg",
+  },
+]
+
+export const learningSkills: listLearningSkills[] = [
+  {
+    title: "SAP Basic & S/4 Hana",
+    svgUrl: "https://devicons.io/devicons/icons/sap.svg",
+    journey: [
+      "How SAP Works",
+      "SAP Module",
+      "ABAP Development Tools & ABAP Basic Programming",
+    ],
+  },
+  {
+    title: "Laravel Rust",
+    svgUrl:
+      "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/rust/dark.svg",
+    journey: ["How Rust Work with Data", "Framework Architecture"],
   },
 ]

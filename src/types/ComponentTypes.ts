@@ -30,3 +30,9 @@ export type listProject = {
   type: "Associated With" | "Techstack"
   typeComponent: React.ReactNode
 }
+
+export type listLearningSkills = {
+  title: string
+  svgUrl: string
+  journey: string[]
+}

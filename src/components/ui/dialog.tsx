@@ -39,14 +39,23 @@ function DialogDescription({
 function DialogContent({
   className,
   children,
+  variant = "modal",
   ...props
-}: DialogPrimitive.Popup.Props) {
+}: DialogPrimitive.Popup.Props & {
+  variant?: "modal" | "fullscreen"
+}) {
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
-        className={cn("fixed inset-0 z-50 outline-none", className)}
+        className={cn(
+          "fixed z-50 outline-none",
+          variant === "fullscreen"
+            ? "inset-0"
+            : "inset-auto top-1/2 left-1/2 h-auto w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border bg-background p-4 shadow-xl",
+          className
+        )}
         {...props}
       >
         {children}

@@ -11,18 +11,39 @@ import type React from "react"
 import { motion } from "motion/react"
 
 const AccordionDefault: React.FC<AccordionDefaultProps> = ({ listItems }) => {
+  const handleValueChange = (value: string[]) => {
+    const openedValue = value[0]
+    if (!openedValue) return
+
+    const index = listItems.findIndex((item) => item.value === openedValue)
+    if (index === -1) return
+
+    window.setTimeout(() => {
+      const element = document.getElementById(`${index}-${openedValue}`)
+      if (!element) return
+
+      const offset = parseFloat(getComputedStyle(element).scrollMarginTop) || 0
+      if (element.getBoundingClientRect().top < offset) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" })
+      }
+    }, 360)
+  }
+
   return (
     <Accordion
       defaultValue={[listItems[0].value]}
       multiple={false}
+      onValueChange={handleValueChange}
       className={"w-full gap-2"}
     >
-      {listItems.map((item) => (
+      {listItems.map((item, index) => (
         <motion.div
           initial={{ y: 40 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 1, ease: "easeOut" }}
+          id={`${index}-${item.value}`}
+          className={"scroll-mt-20"}
         >
           <AccordionItem
             key={item.value}

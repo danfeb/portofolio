@@ -138,7 +138,10 @@ const TopbarComponent = () => {
       </nav>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className={"flex flex-col bg-background"}>
+        <DialogContent
+          variant="fullscreen"
+          className={"flex flex-col bg-background"}
+        >
           <div className={"flex h-14 items-center justify-between px-2"}>
             <DialogTitle className={"text-lg font-light"}></DialogTitle>
             <DialogClose

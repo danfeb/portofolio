@@ -6,6 +6,9 @@ import { motion } from "motion/react"
 import { isMobile, isTablet } from "react-device-detect"
 import { LockKeyhole } from "@/components/animate-ui/icons/lock-keyhole"
 import SectionTitle from "@/components/typography/section-title"
+import BoxedButton from "../button/boxed-button"
+import { ChevronDownIcon } from "@/components/animate-ui/icons/chevron-down"
+import { ChevronUp } from "@/components/animate-ui/icons/chevron-up"
 
 type Project = ProjectsLoopProps["listProject"][number]
 
@@ -41,7 +44,7 @@ const ProjectCard: FC<{
 
   return (
     <motion.div
-      className={`flex flex-col gap-6 bg-card p-4 lg:flex-row ${(index + 1) % 2 === 0 ? "lg:flex-row-reverse" : ""}`}
+      className={`mb-6 flex flex-col gap-6 bg-card p-4 lg:mb-10 lg:flex-row ${(index + 1) % 2 === 0 ? "lg:flex-row-reverse" : ""}`}
       initial={{
         opacity: 0,
         x: isTouch ? 0 : (index + 1) % 2 === 0 ? -80 : 80,
@@ -116,6 +119,11 @@ const ProjectCard: FC<{
 const ProjectsLoop: FC<ProjectsLoopProps> = ({ listProject }) => {
   const [revealedKey, setRevealedKey] = useState<string | null>(null)
 
+  const [isExpanded, setIsExpanded] = useState<boolean>(false)
+
+  const firstProjects = listProject.slice(0, 3)
+  const extraProjects = listProject.slice(3)
+
   useEffect(() => {
     if (!revealedKey) return
 
@@ -131,8 +139,8 @@ const ProjectsLoop: FC<ProjectsLoopProps> = ({ listProject }) => {
   }, [revealedKey])
 
   return (
-    <>
-      {listProject.map((project, index) => (
+    <div className={"flex w-full flex-col"}>
+      {firstProjects.map((project, index) => (
         <ProjectCard
           key={project.title}
           project={project}
@@ -141,7 +149,42 @@ const ProjectsLoop: FC<ProjectsLoopProps> = ({ listProject }) => {
           onReveal={() => setRevealedKey(project.title)}
         />
       ))}
-    </>
+      <div
+        className={`grid transition-[grid-template-rows] duration-500 ease-in-out ${
+          isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className={"min-h-0 overflow-hidden"}>
+          {extraProjects.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={index + 3}
+              isRevealed={revealedKey === project.title}
+              onReveal={() => setRevealedKey(project.title)}
+            />
+          ))}
+        </div>
+      </div>
+      {listProject.length > 3 && (
+        <div className={"flex w-full justify-center"}>
+          <BoxedButton //
+            label={isExpanded ? "Show Less" : "Show More"}
+            className={"w-fit"}
+            onClick={() => setIsExpanded((value) => !value)}
+            icon={
+              isExpanded ? (
+                <ChevronUp className={"size-4 lg:size-6"} />
+              ) : (
+                <ChevronDownIcon //
+                  className={"size-4 lg:size-6"}
+                />
+              )
+            }
+          />
+        </div>
+      )}
+    </div>
   )
 }
 
